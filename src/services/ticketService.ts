@@ -1,7 +1,8 @@
 import { TicketModel } from "../models/ticketModel";
+import { config } from "../config/env";
 
-const API_BASE_URL = "http://localhost:3000";
-const TIMEOUT_MS = 10000;
+const API_BASE_URL = config.apiUrl;
+const TIMEOUT_MS = config.timeout;
 
 export type CreateMultipleTicketsDTO = {
   studentId: string;

@@ -1,4 +1,6 @@
-const API_BASE_URL = "http://localhost:3000";
+import { config } from "../config/env";
+
+const API_BASE_URL = config.apiUrl;
 
 export type Student = {
   id: string;
