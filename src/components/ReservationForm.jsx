@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from "react";
-import students from "../data/students.js";
+import React, { useMemo, useState, useEffect } from "react";
 import { TicketController } from "../controllers/ticketController.ts";
+import { studentService } from "../services/studentService.ts";
 import Toast from "./Toast.jsx";
+import StudentSelect from "./StudentSelect.jsx";
 
 export default function ReservationForm() {
   const [reservant, setReservant] = useState({
@@ -11,10 +12,46 @@ export default function ReservationForm() {
   });
   const [entries, setEntries] = useState([{ nombre: "", apellido: "" }]);
   const [student, setStudent] = useState("");
+  const [students, setStudents] = useState([]);
+  const [loadingStudents, setLoadingStudents] = useState(true);
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
   const controller = useMemo(() => new TicketController(), []);
+
+  useEffect(() => {
+    const fetchStudents = async () => {
+      try {
+        const data = await studentService.getAll();
+
+        // Separar "Invitado" del resto
+        const invitado = data.find((s) => s.name?.toLowerCase() === "invitado");
+        const others = data.filter((s) => s.name?.toLowerCase() !== "invitado");
+
+        // Ordenar alfabéticamente solo los que no son "Invitado"
+        const sorted = others.sort((a, b) => {
+          const an = (a.name || "").trim();
+          const bn = (b.name || "").trim();
+          const al = (a.lastName || "").trim();
+          const bl = (b.lastName || "").trim();
+
+          const byName = an.localeCompare(bn, "es", { sensitivity: "base" });
+          return byName !== 0
+            ? byName
+            : al.localeCompare(bl, "es", { sensitivity: "base" });
+        });
+
+        // "Invitado" siempre primero, luego el resto ordenado
+        setStudents(invitado ? [invitado, ...sorted] : sorted);
+      } catch (err) {
+        showToast("error", "Error", "No se pudieron cargar los alumnos");
+      } finally {
+        setLoadingStudents(false);
+      }
+    };
+
+    fetchStudents();
+  }, []);
 
   const updateReservant = (k, v) => setReservant((r) => ({ ...r, [k]: v }));
   const updateEntry = (idx, k, v) =>
@@ -56,7 +93,7 @@ export default function ReservationForm() {
       setLoading(true);
 
       const result = await controller.createMultipleTickets(
-        "f7cd072d-ceaa-4713-9cfb-ebb5dfba2698",
+        student, // Ahora es el ID del estudiante
         reservant.nombre,
         reservant.apellido,
         reservant.email,
@@ -241,19 +278,12 @@ export default function ReservationForm() {
           <label className="label" htmlFor="alumnos">
             Alumn@ del estudio
           </label>
-          <select
-            id="alumnos"
-            className="select"
+          <StudentSelect
+            students={students}
             value={student}
-            onChange={(e) => setStudent(e.target.value)}
-          >
-            <option value="">Seleccioná un alumn@</option>
-            {students.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+            onChange={setStudent}
+            disabled={loadingStudents}
+          />
         </div>
 
         {/* Mensaje de estado */}
