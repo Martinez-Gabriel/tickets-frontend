@@ -36,7 +36,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/tickets`, {
+      const res = await fetch(`${API_BASE_URL}tickets`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -62,7 +62,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/tickets/qr/${codeQr}`, {
+      const res = await fetch(`${API_BASE_URL}tickets/qr/${codeQr}`, {
         method: "GET",
         headers: {
           Accept: "application/json",
@@ -87,7 +87,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/tickets/qr/${codeQr}`, {
+      const res = await fetch(`${API_BASE_URL}tickets/qr/${codeQr}`, {
         method: "PATCH",
         headers: {
           Accept: "application/json",

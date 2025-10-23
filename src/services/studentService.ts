@@ -11,7 +11,7 @@ export type Student = {
 export const studentService = {
   async getAll(): Promise<Student[]> {
     try {
-      const res = await fetch(`${API_BASE_URL}/students`, {
+      const res = await fetch(`${API_BASE_URL}students`, {
         headers: { Accept: "application/json" },
       });
 
