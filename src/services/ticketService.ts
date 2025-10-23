@@ -177,7 +177,6 @@ class TicketService {
       };
     }
   }
-
   private fromDTO(dto: TicketDTO): TicketModel {
     const studentName = dto?.student?.name || undefined;
     const studentLastName = dto?.student?.lastName || undefined;
