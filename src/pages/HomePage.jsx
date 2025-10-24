@@ -15,9 +15,12 @@ export default function HomePage() {
     <div className="page">
       <header className="hero">
         <div className="container">
-          <h1 className="brand">Caju Danzas</h1>
+          <h1 className="brand">
+            <span className="brand-caju">C.A.J.U</span>
+            <span className="brand-danzas">Danzas</span>
+          </h1>
           <p className="subtitle">
-            Reserva de entradas para nuestra gala de fin de año
+            Reservá tus entradas para nuestra gala de fin de año.
           </p>
         </div>
       </header>
