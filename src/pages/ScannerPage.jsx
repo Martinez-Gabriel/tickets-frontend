@@ -86,7 +86,7 @@ export default function ScannerPage() {
       showToast(
         "success",
         nowInside ? "→ Ingreso registrado" : "← Salida registrada",
-        result.message || "Estado actualizado"
+        "Estado actualizado"
       );
     } else {
       showToast("error", "Error", result.message || "No se pudo actualizar");
