@@ -300,6 +300,19 @@ export default function ReservationForm() {
           </div>
         </div>
 
+        {/* Selector de alumno */}
+        <div style={{ marginTop: 20 }}>
+          <label className="label" htmlFor="alumnos">
+            Alumn@ del Estudio
+          </label>
+          <StudentSelect
+            students={students}
+            value={student}
+            onChange={setStudent}
+            disabled={loadingStudents}
+          />
+        </div>
+
         {/* Entradas */}
         <div className="grid" style={{ gap: 16 }}>
           <div className={`entry-row fixed-entry ${entries[0]?.anim || ""}`}>
@@ -406,19 +419,6 @@ export default function ReservationForm() {
               </button>
             </div>
           )}
-        </div>
-
-        {/* Selector de alumno */}
-        <div style={{ marginTop: 20 }}>
-          <label className="label" htmlFor="alumnos">
-            Alumn@ del Estudio
-          </label>
-          <StudentSelect
-            students={students}
-            value={student}
-            onChange={setStudent}
-            disabled={loadingStudents}
-          />
         </div>
 
         {/* Mensaje de estado */}
