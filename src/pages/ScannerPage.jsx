@@ -52,11 +52,7 @@ export default function ScannerPage() {
         `${result.ticket.firstName} ${result.ticket.lastName}`
       );
     } else {
-      showToast(
-        "error",
-        "✕ Ticket no válido",
-        result.message || "No se encontró el ticket"
-      );
+      showToast("error", "✕ Ticket no válido", "No se encontró el ticket");
       setTicket(null);
     }
 
