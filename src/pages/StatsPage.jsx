@@ -59,7 +59,10 @@ export default function StatsPage() {
       </header>
 
       <main className="container">
-        <div className="form-card card" style={{ padding: 20 }}>
+        <div
+          className="form-card card"
+          style={{ padding: 20, paddingLeft: 80, paddingRight: 80 }}
+        >
           <h2 style={{ marginTop: 0 }}>Resumen</h2>
 
           {loading ? (
@@ -74,35 +77,27 @@ export default function StatsPage() {
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">
-                  Tickets pagados (isPaid = true):
-                </span>
+                <span className="detail-label">Tickets pagados:</span>
                 <span className="detail-value">{stats.paid}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">
-                  Tickets no pagados (isPaid = false):
-                </span>
+                <span className="detail-label">Tickets no pagados:</span>
                 <span className="detail-value">{stats.unpaid}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">
-                  Personas adentro (isInside = true):
-                </span>
+                <span className="detail-label">Personas adentro:</span>
                 <span className="detail-value">{stats.inside}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">
-                  Personas afuera (isInside = false):
-                </span>
+                <span className="detail-label">Personas afuera:</span>
                 <span className="detail-value">{stats.outside}</span>
               </div>
 
               <div
-                style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}
+                style={{ display: "flex", gap: 8, justifyContent: "center" }}
               >
                 <button className="pill-btn" onClick={load} disabled={loading}>
                   Actualizar
