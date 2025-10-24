@@ -15,7 +15,7 @@ export default function App() {
       const controller = new AbortController();
       try {
         const timeout = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch(api("/health"), { signal: controller.signal });
+        const res = await fetch(api("health"), { signal: controller.signal });
         clearTimeout(timeout);
         if (!mounted) return;
         if (!res.ok) setServerDown(true);

@@ -64,14 +64,7 @@ body{
   background: linear-gradient(180deg, rgba(166,140,240,0.20) 0%, rgba(255,255,255,0) 100%);
   min-height: 160px; /* ajustar si querés más alto/bajo */
 }
-@font-face {
-  font-family: 'OctagenBlack';
-  src: url('/fonts/Octagen-Black.woff2') format('woff2'),
-       url('/fonts/Octagen-Black.woff') format('woff');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* OctagenBlack removed: local font files were causing errors. Using system fonts instead. */
 
 @font-face {
   font-family: 'BirasofParadise';
@@ -100,7 +93,8 @@ body{
 
 /* Estilos para cada parte del título */
 .brand-caju {
-  font-family: 'OctagenBlack', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Use a strong system/display stack instead of the removed OctagenBlack */
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-weight: 800;
   letter-spacing: 0.02em;
   font-size: 1.75rem;
