@@ -186,8 +186,8 @@ class TicketService {
     const total = tickets.length;
     const paid = tickets.filter((t) => t.isPaid).length;
     const unpaid = tickets.filter((t) => !t.isPaid).length;
-    const inside = tickets.filter((t) => t.isInside).length;
-    const outside = total - inside;
+    const inside = tickets.filter((t) => t.isPaid && t.isInside).length;
+    const outside = tickets.filter((t) => t.isPaid && !t.isInside).length;
     return { total, paid, unpaid, inside, outside };
   }
 

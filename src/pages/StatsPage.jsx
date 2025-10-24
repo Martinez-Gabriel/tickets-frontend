@@ -72,27 +72,27 @@ export default function StatsPage() {
           ) : (
             <div style={{ display: "grid", gap: 12 }}>
               <div className="ticket-detail">
-                <span className="detail-label">Total de tickets:</span>
+                <span className="detail-label">Total de reservas:</span>
                 <span className="detail-value">{stats.total}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">Tickets pagados:</span>
+                <span className="detail-label">Reservas pagadas:</span>
                 <span className="detail-value">{stats.paid}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">Tickets no pagados:</span>
+                <span className="detail-label">Reservas no pagadas:</span>
                 <span className="detail-value">{stats.unpaid}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">Personas adentro:</span>
+                <span className="detail-label">Personas en el teatro:</span>
                 <span className="detail-value">{stats.inside}</span>
               </div>
 
               <div className="ticket-detail">
-                <span className="detail-label">Personas afuera:</span>
+                <span className="detail-label">Personas fuera del teatro:</span>
                 <span className="detail-value">{stats.outside}</span>
               </div>
 
