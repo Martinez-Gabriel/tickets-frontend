@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { Html5QrcodeScanner } from "html5-qrcode";
 import { ticketService } from "../services/ticketService";
 import Toast from "../components/Toast";
@@ -69,6 +70,8 @@ export default function ScannerPage() {
     setToast({ type, title, message });
   };
 
+  const navigate = useNavigate();
+
   const handleToggleEntry = async () => {
     if (!ticket) return;
 
@@ -111,6 +114,15 @@ export default function ScannerPage() {
           <div className="container">
             <h1 className="brand">Scanner QR</h1>
             <p className="subtitle">Escanea las entradas</p>
+            <div style={{ marginTop: 12 }}>
+              <button
+                className="pill-btn"
+                onClick={() => navigate("/stats")}
+                title="Ver estadísticas"
+              >
+                Ver estadísticas
+              </button>
+            </div>
           </div>
         </header>
 

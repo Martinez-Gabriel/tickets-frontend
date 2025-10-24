@@ -50,8 +50,9 @@ class TicketApi {
 
       const data = await res.json();
 
-      // El backend puede devolver { data: [...] } o directamente [...]
-      return Array.isArray(data) ? data : data.data || [];
+      // Normalizar envoltorios comunes: { data: [...] } o { data: { items: [...] } }
+      const unwrapped = data?.data ?? data;
+      return Array.isArray(unwrapped) ? unwrapped : unwrapped?.data || [];
     } finally {
       clearTimeout(timeout);
     }
@@ -73,8 +74,29 @@ class TicketApi {
       if (!res.ok) throw new Error(await this.extractError(res));
 
       const data = await res.json();
-      // Puede venir envuelto en { data }
-      return data?.data ?? data;
+      // Puede venir envuelto en formas como { data: {...} } o { ticket: {...} }
+      return data?.data?.ticket ?? data?.ticket ?? data?.data ?? data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async listAll(): Promise<TicketDTO[]> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+    try {
+      const res = await fetch(`${API_BASE_URL}tickets`, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+
+      if (!res.ok) throw new Error(await this.extractError(res));
+
+      const data = await res.json();
+      const unwrapped = data?.data ?? data;
+      return Array.isArray(unwrapped) ? unwrapped : unwrapped?.data || [];
     } finally {
       clearTimeout(timeout);
     }
@@ -98,8 +120,9 @@ class TicketApi {
       if (!res.ok) throw new Error(await this.extractError(res));
 
       const json = await res.json();
-      // Backend responde { status, message, data }
-      return { message: json?.message, data: json?.data ?? json };
+      // Backend responde { status, message, data } o { data: { ticket: {...} } }
+      const data = json?.data?.ticket ?? json?.data ?? json;
+      return { message: json?.message, data };
     } finally {
       clearTimeout(timeout);
     }
@@ -144,6 +167,30 @@ class TicketService {
     return savedTickets.map((dto) => this.fromDTO(dto));
   }
 
+  // Fetch all tickets and map to models
+  async listAll(): Promise<TicketModel[]> {
+    const dtos = await ticketApi.listAll();
+    if (!Array.isArray(dtos)) return [];
+    return dtos.map((d) => this.fromDTO(d));
+  }
+
+  // Compute simple stats needed by the UI
+  async getStats(): Promise<{
+    total: number;
+    paid: number;
+    unpaid: number;
+    inside: number;
+    outside: number;
+  }> {
+    const tickets = await this.listAll();
+    const total = tickets.length;
+    const paid = tickets.filter((t) => t.isPaid).length;
+    const unpaid = tickets.filter((t) => !t.isPaid).length;
+    const inside = tickets.filter((t) => t.isInside).length;
+    const outside = total - inside;
+    return { total, paid, unpaid, inside, outside };
+  }
+
   async verifyTicket(codeQr: string): Promise<{
     success: boolean;
     ticket?: TicketModel;
@@ -179,20 +226,27 @@ class TicketService {
   }
 
   private fromDTO(dto: TicketDTO): TicketModel {
-    const studentName = dto?.student?.name || undefined;
-    const studentLastName = dto?.student?.lastName || undefined;
+    const studentName = dto?.student?.name
+      ? String(dto.student.name).trim()
+      : undefined;
+    const studentLastName = dto?.student?.lastName
+      ? String(dto.student.lastName).trim()
+      : undefined;
+
+    const safe = (v: any) =>
+      v === null || v === undefined ? "" : String(v).trim();
 
     return new TicketModel(
-      dto.id || "",
-      dto.codeQr || "",
-      dto.studentId || "",
-      dto.firstName || "",
-      dto.lastName || "",
-      dto.buyerEmail || "",
-      dto.buyerName || "",
-      dto.buyerLastName || "",
+      safe(dto.id),
+      safe(dto.codeQr),
+      safe(dto.studentId),
+      safe(dto.firstName),
+      safe(dto.lastName),
+      safe(dto.buyerEmail),
+      safe(dto.buyerName),
+      safe(dto.buyerLastName),
       dto.isPaid ?? false,
-      dto.transactionId || "",
+      safe(dto.transactionId),
       dto.isInside ?? false,
       studentName,
       studentLastName

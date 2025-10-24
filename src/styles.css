@@ -192,6 +192,19 @@ body{
 .carousel-dot{ width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.7); border:1px solid #fff; cursor: pointer; }
 .carousel-dot.active{ background: var(--primary); border-color: var(--primary-600); }
 
+/* Continuous carousel animation (used when the component is in continuous mode) */
+@keyframes continuousScroll {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+.carousel-track.continuous {
+  /* animation is applied inline from the component so the duration can be tuned */
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 /* Form */
 .form-card{ padding: 20px; }
 .form-title{ margin: 0 0 16px; font-size: 24px; font-weight: 600; color: #7a4461; }
@@ -238,6 +251,7 @@ body{
   transition: transform 0.2s, box-shadow 0.2s;
   position: relative;
   overflow: hidden;
+  margin-top: 1rem;
 }
 
 .primary-btn::before {
@@ -877,5 +891,13 @@ body{
   color: var(--muted);
   font-size: 14px;
   font-family: 'Poppins', sans-serif;
+}
+
+/* Desktop: add a small top margin to the fixed (first) entry row */
+@media (min-width: 641px) {
+  .entry-row.fixed-entry {
+    margin-top: 20px;
+    margin-bottom: 5px;
+  }
 }
 
