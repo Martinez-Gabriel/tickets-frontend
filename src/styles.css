@@ -64,7 +64,14 @@ body{
   background: linear-gradient(180deg, rgba(166,140,240,0.20) 0%, rgba(255,255,255,0) 100%);
   min-height: 160px; /* ajustar si querés más alto/bajo */
 }
-/* OctagenBlack removed: local font files were causing errors. Using system fonts instead. */
+@font-face {
+  font-family: 'OctagenBlack';
+  src: url('/fonts/Octagen-Black.woff2') format('woff2'),
+       url('/fonts/Octagen-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'BirasofParadise';
@@ -93,8 +100,7 @@ body{
 
 /* Estilos para cada parte del título */
 .brand-caju {
-  /* Use a strong system/display stack instead of the removed OctagenBlack */
-  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: 'OctagenBlack', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-weight: 800;
   letter-spacing: 0.02em;
   font-size: 1.75rem;
@@ -931,216 +937,4 @@ body{
   .toggle-btn { width: 100%; padding: 12px; border-radius: 12px; }
   .close-ticket-btn { padding: 8px; font-size: 20px; }
 }
-
-/* Mejoras visuales para html5-qrcode dentro del contenedor .qr-reader */
-.qr-reader {
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(92,72,160,0.10);
-  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(250,248,255,0.95));
-  padding: 10px;
-}
-
-/* Toolbar (botones que la librería inyecta). Mantener scope con .qr-reader */
-.qr-reader .html5-qrcode-toolbar,
-.qr-reader .html5-qrcode-button-group {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 12px;
-}
-
-/* Botones (scan, scan file...) */
-.qr-reader .html5-qrcode-button,
-.qr-reader .html5-qrcode-file-button,
-.qr-reader button.html5-qrcode-button {
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 14px;
-  color: #fff;
-  background: linear-gradient(135deg, #6d59c9, #a68cf0);
-  box-shadow: 0 8px 20px rgba(105,76,180,0.12);
-  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
-}
-
-/* Variante secundaria / file picker */
-.qr-reader .html5-qrcode-file-button {
-  background: linear-gradient(135deg, #f3f5ff, #e8f2ff);
-  color: #3f5aa6;
-  border: 1px solid rgba(98,102,180,0.06);
-  box-shadow: none;
-}
-
-/* Hover / active */
-.qr-reader .html5-qrcode-button:hover,
-.qr-reader .html5-qrcode-file-button:hover {
-  transform: translateY(-2px);
-}
-
-/* Aumentar separación específica entre lector y "scan image file" */
-.qr-reader .html5-qrcode-file-button {
-  margin-top: 20px;
-}
-
-/* Ajustes del área del video/canvas */
-.qr-reader .html5-qrcode-video,
-.qr-reader .html5-qrcode-canvas {
-  border-radius: 10px;
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  object-fit: cover;
-}
-
-/* Overlay/region visual (si aplica) */
-.qr-reader .html5-qrcode-region-of-interest {
-  outline: 2px dashed rgba(106,90,205,0.22);
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(105,76,180,0.06) inset;
-}
-
-/* Si la librería muestra una etiqueta o footer pequeño */
-.qr-reader .html5-qrcode-status,
-.qr-reader .html5-qrcode-footer {
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-  margin-top: 8px;
-}
-
-/* --- Offline / maintenance page styles --- */
-.offline-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 20px;
-  background: linear-gradient(180deg, #faf8ff 0%, #fff 60%);
-}
-
-.offline-card {
-  max-width: 820px;
-  width: 100%;
-  text-align: center;
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 36px 28px;
-  box-shadow: 0 20px 50px rgba(98,76,160,0.08);
-  border: 1px solid rgba(98,76,160,0.04);
-}
-
-.ballerina {
-  width: 220px;
-  height: auto;
-  margin: 0 auto 18px;
-  display: block;
-}
-
-.offline-title {
-  margin: 8px 0 6px;
-  font-size: 20px;
-  color: #2b2b2b;
-}
-
-.offline-message {
-  margin: 0;
-  color: #5a4b66;
-  font-size: 15px;
-}
-
-/* Arms animation: simula movimiento de atado */
-.arms-group .left-arm,
-.arms-group .right-arm {
-  transform-origin: 76px 78px; /* default origin for left, we'll override right inline via selector */
-}
-
-.arms-group .left-arm {
-  transform-origin: 76px 78px;
-  animation: leftTie 1.6s ease-in-out infinite;
-}
-
-.arms-group .right-arm {
-  transform-origin: 124px 78px;
-  animation: rightTie 1.6s ease-in-out infinite;
-}
-
-@keyframes leftTie {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(-18deg); }
-  50% { transform: rotate(6deg); }
-  80% { transform: rotate(-8deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes rightTie {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(16deg); }
-  50% { transform: rotate(-6deg); }
-  80% { transform: rotate(10deg); }
-  100% { transform: rotate(0deg); }
-}
-
-/* Ribbon animation: sutil 'pulsing' y movimiento de cola */
-.ribbon .ribbon-band {
-  stroke-dasharray: 60;
-  stroke-dashoffset: 0;
-  animation: ribbonPulse 2.4s ease-in-out infinite;
-}
-
-.ribbon .ribbon-tail.left {
-  animation: tailLeft 2.4s ease-in-out infinite;
-}
-.ribbon .ribbon-tail.right {
-  animation: tailRight 2.4s ease-in-out infinite;
-}
-
-@keyframes ribbonPulse {
-  0% { stroke-opacity: 1; transform: translateY(0); }
-  50% { stroke-opacity: 0.85; transform: translateY(-2px); }
-  100% { stroke-opacity: 1; transform: translateY(0); }
-}
-
-@keyframes tailLeft {
-  0% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-4px) rotate(-6deg); }
-  100% { transform: translateY(0) rotate(-2deg); }
-}
-
-@keyframes tailRight {
-  0% { transform: translateY(0) rotate(2deg); }
-  50% { transform: translateY(-4px) rotate(6deg); }
-  100% { transform: translateY(0) rotate(2deg); }
-}
-
-/* Responsive adjustments */
-@media (max-width: 640px) {
-  .offline-card { padding: 28px 18px; }
-  .ballerina { width: 180px; }
-  .offline-title { font-size: 18px; }
-}
-
-/* Spinner styles for offline page */
-.offline-spinner { display: flex; align-items: center; justify-content: center; }
-.spinner-svg { width: 92px; height: 92px; display: block; }
-.spinner-track { transition: stroke 0.3s; }
-.spinner-head { transform-origin: 50% 50%; animation: spin 1s linear infinite, dash 1.6s ease-in-out infinite; }
-
-.offline-spinner { margin: 0 auto 18px; }
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes dash {
-  0% { stroke-dashoffset: 95; }
-  50% { stroke-dashoffset: 40; }
-  100% { stroke-dashoffset: 95; }
-}
-
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-
 
