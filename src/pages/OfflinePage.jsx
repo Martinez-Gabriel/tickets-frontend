@@ -46,6 +46,16 @@ export default function OfflinePage() {
         <p className="offline-message">
           Estamos intentando restablecer el servicio cuanto antes.
         </p>
+        <div style={{ marginTop: 16 }}>
+          <button
+            className="pill-btn"
+            onClick={() => window.location.reload()}
+            aria-label="Recargar página"
+            title="Recargar"
+          >
+            Recargar
+          </button>
+        </div>
       </div>
     </div>
   );

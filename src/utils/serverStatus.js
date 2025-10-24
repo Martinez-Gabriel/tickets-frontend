@@ -1,33 +1,17 @@
-// Simple in-memory server status broadcaster
-const listeners = new Set();
-let _serverDown = false;
+// serverStatus utility removed in favor of explicit /health polling in App.jsx
+// Provide no-op exports to avoid runtime import errors if any file still imports it.
 
 export const subscribeServerStatus = (cb) => {
-  listeners.add(cb);
+  // immediately invoke with false to emulate server up
   try {
-    cb(_serverDown);
+    cb(false);
   } catch (e) {
-    // ignore listener errors
+    // ignore
   }
-  return () => listeners.delete(cb);
+  return () => {};
 };
 
-export const setServerDown = (v) => {
-  if (_serverDown === !!v) return;
-  _serverDown = !!v;
-  for (const cb of Array.from(listeners)) {
-    try {
-      cb(_serverDown);
-    } catch (e) {
-      // ignore
-    }
-  }
-};
+export const setServerDown = () => {};
+export const getServerDown = () => false;
 
-export const getServerDown = () => _serverDown;
-
-export default {
-  subscribeServerStatus,
-  setServerDown,
-  getServerDown,
-};
+export default { subscribeServerStatus, setServerDown, getServerDown };
