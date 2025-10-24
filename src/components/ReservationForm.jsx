@@ -10,7 +10,7 @@ export default function ReservationForm() {
     apellido: "",
     email: "",
   });
-  const [entries, setEntries] = useState([{ nombre: "", apellido: "" }]);
+
   const [student, setStudent] = useState("");
   const [students, setStudents] = useState([]);
   const [loadingStudents, setLoadingStudents] = useState(true);
@@ -53,13 +53,90 @@ export default function ReservationForm() {
     fetchStudents();
   }, []);
 
-  const updateReservant = (k, v) => setReservant((r) => ({ ...r, [k]: v }));
-  const updateEntry = (idx, k, v) =>
-    setEntries((arr) => arr.map((e, i) => (i === idx ? { ...e, [k]: v } : e)));
-  const addEntry = () =>
-    setEntries((arr) => [...arr, { nombre: "", apellido: "" }]);
-  const removeEntry = (idx) =>
-    setEntries((arr) => arr.filter((_, i) => i !== idx));
+  const updateReservant = (k, v) =>
+    setReservant((r) => ({
+      ...r,
+      [k]:
+        k === "nombre" || k === "apellido"
+          ? sanitizeNameInput(v)
+          : k === "email"
+          ? sanitizeEmailInput(v)
+          : v,
+    }));
+  // helper to create stable ids for entries
+  const makeId = () =>
+    Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // validation/sanitization for names and email
+  const NAME_REGEX = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const sanitizeNameInput = (v) => {
+    if (!v && v !== "") return v;
+    // allow letters, spaces and accented letters (including Ñ/ñ)
+    return String(v).replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g, "");
+  };
+
+  const sanitizeEmailInput = (v) => {
+    if (!v && v !== "") return v;
+    // remove just spaces (type=email already prevents many invalid cases)
+    return String(v).replace(/\s/g, "");
+  };
+
+  // entries now have { id, nombre, apellido, anim }
+  const [entries, setEntries] = useState([
+    { id: makeId(), nombre: "", apellido: "", anim: "" },
+  ]);
+
+  const updateEntry = (id, k, v) =>
+    setEntries((arr) => arr.map((e) => (e.id === id ? { ...e, [k]: v } : e)));
+
+  const addEntry = () => {
+    const newEntry = { id: makeId(), nombre: "", apellido: "", anim: "enter" };
+    setEntries((arr) => [...arr, newEntry]);
+    // clear the enter flag after animation (match CSS duration ~260ms)
+    setTimeout(() => {
+      setEntries((arr) =>
+        arr.map((e) => (e.id === newEntry.id ? { ...e, anim: "" } : e))
+      );
+    }, 300);
+  };
+
+  const removeEntry = (id) => {
+    // mark as exiting so CSS can animate, then remove after duration
+    setEntries((arr) =>
+      arr.map((e) => (e.id === id ? { ...e, anim: "exit" } : e))
+    );
+    setTimeout(() => {
+      setEntries((arr) => arr.filter((e) => e.id !== id));
+    }, 300);
+  };
+
+  // Follow the CSS breakpoint: use the same media query as styles.css
+  const MOBILE_MEDIA_QUERY = "(max-width: 640px)";
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined"
+      ? window.matchMedia(MOBILE_MEDIA_QUERY).matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia(MOBILE_MEDIA_QUERY);
+    const onChange = (e) => setIsMobile(e.matches);
+
+    // addEventListener preferred, fallback to addListener for older browsers
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else mq.addListener(onChange);
+
+    // ensure initial state is correct
+    setIsMobile(mq.matches);
+
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", onChange);
+      else mq.removeListener(onChange);
+    };
+  }, []);
 
   const showToast = (type, title, message) => {
     setToast({ type, title, message });
@@ -71,7 +148,7 @@ export default function ReservationForm() {
 
     if (!reservant.nombre || !reservant.apellido || !reservant.email) {
       setStatus(
-        "Por favor, completá nombre, apellido y mail de quien reserva."
+        "Por favor, completá nombre, apellido y mail de quién reserva."
       );
       return;
     }
@@ -81,6 +158,34 @@ export default function ReservationForm() {
     }
     if (!student) {
       setStatus("Seleccioná un alumn@ del estudio.");
+      return;
+    }
+
+    // Format validation: names only letters/spaces (tildes allowed), email format
+    if (
+      !NAME_REGEX.test(reservant.nombre.trim()) ||
+      !NAME_REGEX.test(reservant.apellido.trim())
+    ) {
+      setStatus(
+        "Nombre y apellido de quien reserva sólo pueden contener letras y espacios (se permiten tildes)."
+      );
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(reservant.email.trim())) {
+      setStatus("Ingresá un email válido.");
+      return;
+    }
+
+    const invalidEntry = entries.find(
+      (e) =>
+        !NAME_REGEX.test((e.nombre || "").trim()) ||
+        !NAME_REGEX.test((e.apellido || "").trim())
+    );
+    if (invalidEntry) {
+      setStatus(
+        "Los nombres y apellidos de las entradas sólo pueden contener letras y espacios (se permiten tildes)."
+      );
       return;
     }
 
@@ -110,7 +215,7 @@ export default function ReservationForm() {
         );
 
         setReservant({ nombre: "", apellido: "", email: "" });
-        setEntries([{ nombre: "", apellido: "" }]);
+        setEntries([{ id: makeId(), nombre: "", apellido: "", anim: "" }]);
         setStudent("");
         setStatus("");
       } else {
@@ -147,12 +252,14 @@ export default function ReservationForm() {
       <form className="form-card card" onSubmit={onSubmit}>
         <h2 className="form-title">Reserva de Entradas</h2>
 
+        <h5>Recordá que los menores de 5 años no abonan entrada.</h5>
+
         {/* Datos de quien reserva */}
         <div className="reservant-section grid">
           <div className="row">
             <div className="col">
               <label className="label" htmlFor="reservante-nombre">
-                Nombre de quien reserva
+                Nombre de quién reserva
               </label>
               <input
                 id="reservante-nombre"
@@ -165,7 +272,7 @@ export default function ReservationForm() {
             </div>
             <div className="col">
               <label className="label" htmlFor="reservante-apellido">
-                Apellido de quien reserva
+                Apellido de quién reserva
               </label>
               <input
                 id="reservante-apellido"
@@ -180,7 +287,7 @@ export default function ReservationForm() {
 
           <div>
             <label className="label" htmlFor="reservante-email">
-              Mail de quien reserva
+              Mail de quién reserva
             </label>
             <input
               id="reservante-email"
@@ -195,7 +302,7 @@ export default function ReservationForm() {
 
         {/* Entradas */}
         <div className="grid" style={{ gap: 16 }}>
-          <div className="entry-row">
+          <div className={`entry-row fixed-entry ${entries[0]?.anim || ""}`}>
             <div>
               <label className="label">
                 Nombre - (Propietari@ de la entrada)
@@ -205,7 +312,11 @@ export default function ReservationForm() {
                 type="text"
                 placeholder="Nombre"
                 value={entries[0]?.nombre || ""}
-                onChange={(e) => updateEntry(0, "nombre", e.target.value)}
+                onChange={(e) => {
+                  if (!entries[0]) return;
+                  const sanitized = sanitizeNameInput(e.target.value);
+                  updateEntry(entries[0].id, "nombre", sanitized);
+                }}
               />
             </div>
             <div>
@@ -217,22 +328,28 @@ export default function ReservationForm() {
                 type="text"
                 placeholder="Apellido"
                 value={entries[0]?.apellido || ""}
-                onChange={(e) => updateEntry(0, "apellido", e.target.value)}
+                onChange={(e) => {
+                  if (!entries[0]) return;
+                  const sanitized = sanitizeNameInput(e.target.value);
+                  updateEntry(entries[0].id, "apellido", sanitized);
+                }}
               />
             </div>
-            <button
-              type="button"
-              className="pill-btn"
-              onClick={addEntry}
-              title="Agregar otra entrada"
-              style={{ marginTop: "25px" }}
-            >
-              + Agregar entrada
-            </button>
+            {!isMobile && (
+              <button
+                type="button"
+                className="pill-btn"
+                onClick={addEntry}
+                title="Agregar otra entrada"
+                style={{ marginTop: "25px" }}
+              >
+                + Agregar entrada
+              </button>
+            )}
           </div>
 
           {entries.slice(1).map((entry, i) => (
-            <div className="entry-row" key={i + 1}>
+            <div className={`entry-row ${entry.anim || ""}`} key={entry.id}>
               <div>
                 <label className="label" htmlFor={`entry-nombre-${i + 1}`}>
                   Nombre - (Propietari@ de la entrada)
@@ -243,7 +360,10 @@ export default function ReservationForm() {
                   type="text"
                   placeholder="Nombre"
                   value={entry.nombre}
-                  onChange={(e) => updateEntry(i + 1, "nombre", e.target.value)}
+                  onChange={(e) => {
+                    const sanitized = sanitizeNameInput(e.target.value);
+                    updateEntry(entry.id, "nombre", sanitized);
+                  }}
                 />
               </div>
               <div>
@@ -256,27 +376,42 @@ export default function ReservationForm() {
                   type="text"
                   placeholder="Apellido"
                   value={entry.apellido}
-                  onChange={(e) =>
-                    updateEntry(i + 1, "apellido", e.target.value)
-                  }
+                  onChange={(e) => {
+                    const sanitized = sanitizeNameInput(e.target.value);
+                    updateEntry(entry.id, "apellido", sanitized);
+                  }}
                 />
               </div>
               <button
                 type="button"
                 className="entry-remove"
-                onClick={() => removeEntry(i + 1)}
+                onClick={() => removeEntry(entry.id)}
                 aria-label="Eliminar entrada"
               >
                 - Eliminar entrada
               </button>
             </div>
           ))}
+
+          {isMobile && (
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <button
+                type="button"
+                className="pill-btn"
+                onClick={addEntry}
+                title="Agregar otra entrada"
+                style={{ marginTop: "8px" }}
+              >
+                + Agregar entrada
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Selector de alumno */}
         <div style={{ marginTop: 20 }}>
           <label className="label" htmlFor="alumnos">
-            Alumn@ del estudio
+            Alumn@ del Estudio
           </label>
           <StudentSelect
             students={students}
