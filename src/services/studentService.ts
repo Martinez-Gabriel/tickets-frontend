@@ -1,6 +1,4 @@
-import { config } from "../config/env";
-
-const API_BASE_URL = config.apiUrl;
+import { api } from "../config/env";
 
 export type Student = {
   id: string;
@@ -11,7 +9,7 @@ export type Student = {
 export const studentService = {
   async getAll(): Promise<Student[]> {
     try {
-      const res = await fetch(`${API_BASE_URL}students`, {
+      const res = await fetch(api("students"), {
         headers: { Accept: "application/json" },
       });
 
