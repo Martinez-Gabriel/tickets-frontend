@@ -8,6 +8,7 @@ export default function Carousel({
   const timerRef = useRef(null);
   const trackRef = useRef(null);
   const wrapperRef = useRef(null);
+  const isAnimating = useRef(false);
   const startX = useRef(0);
   const deltaX = useRef(0);
   const imageDimsRef = useRef({}); // { [idx]: { w, h } }
@@ -32,15 +33,31 @@ export default function Carousel({
     ? 0 // in continuous mode we don't use the displayIndex for animation control
     : (slideIndex - 1 + (images.length || 1)) % (images.length || 1);
 
-  const next = () => setSlideIndex((s) => s + 1);
-  const prev = () => setSlideIndex((s) => s - 1);
-  const goToDisplay = (i) => setSlideIndex(i + 1);
+  const next = () => {
+    if (isAnimating.current) return;
+    isAnimating.current = true;
+    setSlideIndex((s) => s + 1);
+  };
+  const prev = () => {
+    if (isAnimating.current) return;
+    isAnimating.current = true;
+    setSlideIndex((s) => s - 1);
+  };
+  const goToDisplay = (i) => {
+    if (isAnimating.current) return;
+    isAnimating.current = true;
+    setSlideIndex(i + 1);
+  };
 
   useEffect(() => {
     if (isContinuous) return; // continuous mode uses CSS animation
     if (!images || images.length <= 1) return;
     timerRef.current && clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => setSlideIndex((s) => s + 1), interval);
+    timerRef.current = setInterval(() => {
+      if (isAnimating.current) return;
+      isAnimating.current = true;
+      setSlideIndex((s) => s + 1);
+    }, interval);
     return () => clearInterval(timerRef.current);
   }, [images.length, interval, isContinuous]);
 
@@ -69,6 +86,9 @@ export default function Carousel({
         // eslint-disable-next-line no-unused-expressions
         track.offsetHeight;
         track.style.transition = "transform 500ms ease";
+        // allow further navigation
+        isAnimating.current = false;
+        return;
       }
 
       // if moved to the first clone (which shows last image), jump to the real last
@@ -79,7 +99,12 @@ export default function Carousel({
         // eslint-disable-next-line no-unused-expressions
         track.offsetHeight;
         track.style.transition = "transform 500ms ease";
+        isAnimating.current = false;
+        return;
       }
+
+      // normal transition finished — allow navigation again
+      isAnimating.current = false;
     };
 
     track.addEventListener("transitionend", onTransitionEnd);
@@ -178,10 +203,11 @@ export default function Carousel({
           const track = trackRef.current;
           if (track) track.style.animationPlayState = "running";
         } else {
-          timerRef.current = setInterval(
-            () => setSlideIndex((s) => s + 1),
-            interval
-          );
+          timerRef.current = setInterval(() => {
+            if (isAnimating.current) return;
+            isAnimating.current = true;
+            setSlideIndex((s) => s + 1);
+          }, interval);
         }
       }}
     >
@@ -189,7 +215,11 @@ export default function Carousel({
         className="carousel-track"
         ref={trackRef}
         style={{
-          width: `${total * 100}%`,
+          // If we calculated a desired pixel width use a fixed pixel layout
+          // to avoid percent/pixel rounding mismatches during fast transitions.
+          ...(desiredWidth
+            ? { width: `${total * desiredWidth}px` }
+            : { width: `${total * 100}%` }),
           ...(isContinuous
             ? {
                 animation: `continuousScroll ${Math.max(
@@ -208,7 +238,15 @@ export default function Carousel({
             key={i}
             src={img.src}
             alt={img.alt || `Slide ${i + 1}`}
-            style={{ width: `${100 / total}%` }}
+            style={
+              desiredWidth
+                ? {
+                    width: `${desiredWidth}px`,
+                    // keep image from shrinking or growing
+                    flex: "0 0 auto",
+                  }
+                : { width: `${100 / total}%` }
+            }
             onLoad={(e) => onImgLoad(i, e)}
           />
         ))}
