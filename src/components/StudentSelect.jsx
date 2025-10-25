@@ -46,7 +46,7 @@ export default function StudentSelect({
       <div
         className={`student-select-trigger ${isOpen ? "open" : ""} ${
           disabled ? "disabled" : ""
-        }`}
+        } ${selectedStudent ? "filled" : ""}`}
         onClick={() => !disabled && setIsOpen(!isOpen)}
       >
         <span className={!selectedStudent ? "placeholder" : ""}>

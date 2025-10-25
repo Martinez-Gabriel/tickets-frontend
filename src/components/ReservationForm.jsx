@@ -263,7 +263,7 @@ export default function ReservationForm() {
               </label>
               <input
                 id="reservante-nombre"
-                className="input"
+                className={`input ${reservant.nombre ? "filled" : ""}`}
                 type="text"
                 placeholder="Ej: Ana"
                 value={reservant.nombre}
@@ -276,7 +276,7 @@ export default function ReservationForm() {
               </label>
               <input
                 id="reservante-apellido"
-                className="input"
+                className={`input ${reservant.apellido ? "filled" : ""}`}
                 type="text"
                 placeholder="Ej: Gómez"
                 value={reservant.apellido}
@@ -291,7 +291,7 @@ export default function ReservationForm() {
             </label>
             <input
               id="reservante-email"
-              className="input"
+              className={`input ${reservant.email ? "filled" : ""}`}
               type="email"
               placeholder="ana@example.com"
               value={reservant.email}
@@ -321,10 +321,10 @@ export default function ReservationForm() {
                 Nombre - (Propietari@ de la entrada)
               </label>
               <input
-                className="input"
                 type="text"
                 placeholder="Nombre"
                 value={entries[0]?.nombre || ""}
+                className={`input ${entries[0]?.nombre ? "filled" : ""}`}
                 onChange={(e) => {
                   if (!entries[0]) return;
                   const sanitized = sanitizeNameInput(e.target.value);
@@ -337,7 +337,7 @@ export default function ReservationForm() {
                 Apellido - (Propietari@ de la entrada)
               </label>
               <input
-                className="input"
+                className={`input ${entries[0]?.apellido ? "filled" : ""}`}
                 type="text"
                 placeholder="Apellido"
                 value={entries[0]?.apellido || ""}
@@ -369,7 +369,7 @@ export default function ReservationForm() {
                 </label>
                 <input
                   id={`entry-nombre-${i + 1}`}
-                  className="input"
+                  className={`input ${entry.nombre ? "filled" : ""}`}
                   type="text"
                   placeholder="Nombre"
                   value={entry.nombre}
@@ -385,7 +385,7 @@ export default function ReservationForm() {
                 </label>
                 <input
                   id={`entry-apellido-${i + 1}`}
-                  className="input"
+                  className={`input ${entry.apellido ? "filled" : ""}`}
                   type="text"
                   placeholder="Apellido"
                   value={entry.apellido}
