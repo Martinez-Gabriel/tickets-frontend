@@ -21,7 +21,7 @@ export default function App() {
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 3000);
-        const res = await fetch(api("/health"), {
+        const res = await fetch(api("health"), {
           signal: controller.signal,
           cache: "no-store",
         });
