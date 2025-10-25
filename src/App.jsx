@@ -14,14 +14,8 @@ export default function App() {
     let failCount = 0;
     const FAILURE_THRESHOLD = 2;
     const POLL_INTERVAL_MS = 5000;
-    const rawBase =
-      (typeof window !== "undefined" &&
-        window.__ENV &&
-        window.__ENV.VITE_API_URL) ||
-      import.meta.env.VITE_API_URL ||
-      "http://localhost:3000";
-    const API_BASE_SAFE = String(rawBase).replace(/\/\/+$/, "");
-    const HEALTH_URL = `${API_BASE_SAFE}/health`;
+    // Use normalized api() helper to build the health URL (prevents double slashes)
+    const HEALTH_URL = api("health");
 
     const checkHealth = async () => {
       try {
