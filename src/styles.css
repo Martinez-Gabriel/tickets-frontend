@@ -178,6 +178,8 @@ body{
   pointer-events: none;
 }
 
+.carousel-track img { flex: 0 0 auto; }
+
 /* Alturas máximas para evitar que se vea inmenso */
 .carousel { height: 520px; }
 @media (min-width: 1440px) { .carousel { height: 560px; } }
@@ -197,14 +199,12 @@ body{
 .carousel-dot{ width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.7); border:1px solid #fff; cursor: pointer; }
 .carousel-dot.active{ background: var(--primary); border-color: var(--primary-600); }
 
-/* Continuous carousel animation (used when the component is in continuous mode) */
 @keyframes continuousScroll {
   from { transform: translateX(0%); }
   to { transform: translateX(-50%); }
 }
 
 .carousel-track.continuous {
-  /* animation is applied inline from the component so the duration can be tuned */
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
@@ -213,10 +213,9 @@ body{
 /* Form */
 .form-card{ padding: 20px; width: 100%; max-width: 100%; box-sizing: border-box; }
 
-/* Make form-card wider on larger viewports while keeping comfortable margins */
 @media (min-width: 641px) {
   .form-card {
-    max-width: 900px; /* wider card on desktop */
+    max-width: 900px; 
     margin: 0 auto;
     padding: 24px;
   }
@@ -224,7 +223,7 @@ body{
 
 @media (min-width: 1200px) {
   .form-card {
-    max-width: 1100px; /* larger cap on very wide screens */
+    max-width: 1100px; 
     padding: 28px;
   }
 }
@@ -334,6 +333,29 @@ body{
   color: var(--muted);
   opacity: 0.7;
 }
+
+.input.filled,
+.student-select-trigger.filled {
+  background: linear-gradient(180deg, #E8F0FE, #F7F9FF);
+  border-color: var(--primary-600);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02) inset, 0 6px 18px rgba(166,140,240,0.06);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+input:-webkit-autofill,
+input.filled:-webkit-autofill,
+input[type="email"]:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill,
+.entry-row .input:-webkit-autofill,
+.entry-row .input.filled:-webkit-autofill {
+  -webkit-text-fill-color: var(--text) !important;
+  -webkit-box-shadow: 0 0 0px 1000px #E8F0FE inset !important;
+  box-shadow: 0 0 0px 1000px #E8F0FE inset !important;
+}
+
+/* For other browsers, ensure filled state is visible when value present */
+input.filled:-moz-focusring { outline: none; }
 
 .select {
   cursor: pointer;
@@ -511,6 +533,14 @@ body{
   font-family: 'Poppins', sans-serif;
   font-weight: 400;
   color: var(--text);
+}
+
+/* Ensure entry-row inputs that are filled show the same filled background
+   (this overrides the more specific .entry-row .input selector above) */
+.entry-row .input.filled {
+  background: linear-gradient(180deg, #E8F0FE, #F7F9FF);
+  border-color: var(--primary-600);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02) inset, 0 6px 18px rgba(166,140,240,0.06);
 }
 
 .entry-row .input:focus {
