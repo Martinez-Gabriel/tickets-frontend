@@ -1,7 +1,5 @@
 import { TicketModel } from "../models/ticketModel";
-import { config } from "../config/env";
-
-const API_BASE_URL = config.apiUrl;
+import { api, config } from "../config/env";
 const TIMEOUT_MS = config.timeout;
 
 export type CreateMultipleTicketsDTO = {
@@ -36,7 +34,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}tickets`, {
+      const res = await fetch(api("tickets"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -63,7 +61,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}tickets/qr/${codeQr}`, {
+      const res = await fetch(api(`tickets/qr/${codeQr}`), {
         method: "GET",
         headers: {
           Accept: "application/json",
@@ -86,7 +84,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}tickets`, {
+      const res = await fetch(api("tickets"), {
         method: "GET",
         headers: { Accept: "application/json" },
         signal: controller.signal,
@@ -109,7 +107,7 @@ class TicketApi {
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE_URL}tickets/qr/${codeQr}`, {
+      const res = await fetch(api(`tickets/qr/${codeQr}`), {
         method: "PATCH",
         headers: {
           Accept: "application/json",
