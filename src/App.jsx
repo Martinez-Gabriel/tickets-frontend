@@ -10,18 +10,24 @@ export default function App() {
   const [serverDown, setServerDown] = useState(false);
 
   useEffect(() => {
-    // Periodically poll the backend health endpoint. If it returns non-2xx or the
-    // request fails for several consecutive attempts, show the OfflinePage.
     let mounted = true;
     let failCount = 0;
-    const FAILURE_THRESHOLD = 2; // tolerate brief blips
+    const FAILURE_THRESHOLD = 2;
     const POLL_INTERVAL_MS = 5000;
+    const rawBase =
+      (typeof window !== "undefined" &&
+        window.__ENV &&
+        window.__ENV.VITE_API_URL) ||
+      import.meta.env.VITE_API_URL ||
+      "http://localhost:3000";
+    const API_BASE_SAFE = String(rawBase).replace(/\/\/+$/, "");
+    const HEALTH_URL = `${API_BASE_SAFE}/health`;
 
     const checkHealth = async () => {
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 3000);
-        const res = await fetch(api("health"), {
+        const res = await fetch(HEALTH_URL, {
           signal: controller.signal,
           cache: "no-store",
         });
