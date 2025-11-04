@@ -4,6 +4,10 @@ import HomePage from "./pages/HomePage";
 import ScannerPage from "./pages/ScannerPage";
 import OfflinePage from "./pages/OfflinePage";
 import StatsPage from "./pages/StatsPage";
+import PaymentsPage from "./pages/PaymentsPage";
+import PaidPaymentsPage from "./pages/PaidPaymentsPage";
+import LoginPage from "./pages/LoginPage";
+import RequireAuth from "./components/RequireAuth";
 import { api } from "./config/env";
 
 export default function App() {
@@ -14,7 +18,6 @@ export default function App() {
     let failCount = 0;
     const FAILURE_THRESHOLD = 2;
     const POLL_INTERVAL_MS = 5000;
-    // Use normalized api() helper to build the health URL (prevents double slashes)
     const HEALTH_URL = api("health");
 
     const checkHealth = async () => {
@@ -59,8 +62,44 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/martware-scanner" element={<ScannerPage />} />
-        <Route path="/stats" element={<StatsPage />} />
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route
+          path="/payments"
+          element={
+            <RequireAuth allowedRoles={["admin"]}>
+              <PaymentsPage />
+            </RequireAuth>
+          }
+        />
+
+        <Route
+          path="/payments/paid"
+          element={
+            <RequireAuth allowedRoles={["admin"]}>
+              <PaidPaymentsPage />
+            </RequireAuth>
+          }
+        />
+
+        <Route
+          path="/scanner"
+          element={
+            <RequireAuth allowedRoles={["user"]}>
+              <ScannerPage />
+            </RequireAuth>
+          }
+        />
+
+        <Route
+          path="/stats"
+          element={
+            <RequireAuth allowedRoles={["user"]}>
+              <StatsPage />
+            </RequireAuth>
+          }
+        />
+
         <Route path="/offline" element={<OfflinePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
