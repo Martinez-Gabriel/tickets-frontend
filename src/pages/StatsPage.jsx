@@ -49,7 +49,7 @@ export default function StatsPage() {
             <button
               aria-label="Ir a Scanner"
               className="pill-btn"
-              onClick={() => navigate("/martware-scanner")}
+              onClick={() => navigate("/scanner")}
               title="Ir a Scanner QR"
             >
               Scanner QR
@@ -110,7 +110,10 @@ export default function StatsPage() {
 
       <footer className="footer">
         <div className="container">
-          <small>© {new Date().getFullYear()} MartWare Technologies</small>
+          <small>
+            © {new Date().getFullYear()} MartWare Technologies - Todos los
+            derechos reservados.
+          </small>
         </div>
       </footer>
     </div>

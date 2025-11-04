@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Html5QrcodeScanner } from "html5-qrcode";
 import { ticketService } from "../services/ticketService";
+import { logoutRequest } from "../services/authService";
 import Toast from "../components/Toast";
 
 export default function ScannerPage() {
@@ -72,6 +73,12 @@ export default function ScannerPage() {
 
   const navigate = useNavigate();
 
+  const handleLogout = async () => {
+    // call backend logout and clear client session
+    await logoutRequest();
+    navigate("/login", { replace: true });
+  };
+
   const handleToggleEntry = async () => {
     if (!ticket) return;
 
@@ -123,6 +130,43 @@ export default function ScannerPage() {
                 Ver estadísticas
               </button>
             </div>
+            <button
+              onClick={handleLogout}
+              title="Cerrar sesión"
+              aria-label="Cerrar sesión"
+              style={{
+                position: "absolute",
+                top: 12,
+                right: 12,
+                width: 40,
+                height: 40,
+                borderRadius: 999,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                border: "none",
+                background: "#fff",
+                boxShadow: "0 6px 16px rgba(0,0,0,0.08)",
+                cursor: "pointer",
+              }}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+                style={{ display: "block", color: "#333" }}
+              >
+                <path d="M16 13v-2H7V8l-5 4 5 4v-3h9z" fill="currentColor" />
+                <path
+                  d="M20 3h-8v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
           </div>
         </header>
 
@@ -208,7 +252,7 @@ export default function ScannerPage() {
           <div className="container">
             <small>
               © {new Date().getFullYear()} MartWare Technologies - Todos los
-              derechos
+              derechos reservados.
             </small>
           </div>
         </footer>
