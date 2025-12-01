@@ -5,7 +5,7 @@ export default function Toast({
   title,
   message,
   onClose,
-  duration = 8000,
+  duration = 6000,
   loading = false,
 }) {
   useEffect(() => {
@@ -77,9 +77,9 @@ export default function Toast({
         {title && <div className="toast-title">{title}</div>}
         <div className="toast-message">{message}</div>
       </div>
-      <button className="toast-close" onClick={onClose} aria-label="Cerrar">
+      {/* <button className="toast-close" onClick={onClose} aria-label="Cerrar">
         ×
-      </button>
+      </button> */}
     </div>
   );
 }

@@ -3,11 +3,14 @@ import Carousel from "../components/Carousel.jsx";
 import ReservationForm from "../components/ReservationForm.jsx";
 
 const images = [
-  { src: "/images/img-1.jpeg", alt: "Ballet clásico - Presentación 1" },
-  { src: "/images/img-2.jpeg", alt: "Ballet contemporáneo - Presentación 2" },
-  { src: "/images/img-3.jpeg", alt: "Ensayo general - Presentación 3" },
-  { src: "/images/img-4.jpeg", alt: "Ensayo general - Presentación 3" },
-  { src: "/images/img-5.jpeg", alt: "Ensayo general - Presentación 3" },
+  { src: "/images/img-00.jpg", alt: "Ballet - Presentacion 0" },
+  { src: "/images/img-01.jpg", alt: "Ballet - Presentacion 1" },
+  { src: "/images/img-02.jpg", alt: "Ballet - Presentacion 2" },
+  { src: "/images/img-03.jpg", alt: "Ballet - Presentacion 3" },
+  { src: "/images/img-04.jpg", alt: "Ballet - Presentacion 4" },
+  { src: "/images/img-05.jpg", alt: "Ballet - Presentacion 5" },
+  { src: "/images/img-07.jpg", alt: "Ballet - Presentacion 7" },
+  { src: "/images/img-09.jpg", alt: "Ballet - Presentacion 9" },
 ];
 
 export default function HomePage() {

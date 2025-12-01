@@ -100,6 +100,28 @@ class TicketApi {
     }
   }
 
+  // Fetch only paid tickets
+  async listPaid(): Promise<TicketDTO[]> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+    try {
+      const res = await fetch(api("tickets/paid"), {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+
+      if (!res.ok) throw new Error(await this.extractError(res));
+
+      const data = await res.json();
+      const unwrapped = data?.data ?? data;
+      return Array.isArray(unwrapped) ? unwrapped : unwrapped?.data || [];
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   async updateIsInsideByQr(
     codeQr: string
   ): Promise<{ message?: string; data: TicketDTO }> {
@@ -168,6 +190,13 @@ class TicketService {
   // Fetch all tickets and map to models
   async listAll(): Promise<TicketModel[]> {
     const dtos = await ticketApi.listAll();
+    if (!Array.isArray(dtos)) return [];
+    return dtos.map((d) => this.fromDTO(d));
+  }
+
+  // Return models for only paid tickets
+  async listPaid(): Promise<TicketModel[]> {
+    const dtos = await ticketApi.listPaid();
     if (!Array.isArray(dtos)) return [];
     return dtos.map((d) => this.fromDTO(d));
   }

@@ -6,6 +6,7 @@ import OfflinePage from "./pages/OfflinePage";
 import StatsPage from "./pages/StatsPage";
 import PaymentsPage from "./pages/PaymentsPage";
 import PaidPaymentsPage from "./pages/PaidPaymentsPage";
+import AccessPage from "./pages/AccessPage";
 import LoginPage from "./pages/LoginPage";
 import RequireAuth from "./components/RequireAuth";
 import { api } from "./config/env";
@@ -87,6 +88,15 @@ export default function App() {
           element={
             <RequireAuth allowedRoles={["user"]}>
               <ScannerPage />
+            </RequireAuth>
+          }
+        />
+
+        <Route
+          path="/access"
+          element={
+            <RequireAuth allowedRoles={["user"]}>
+              <AccessPage />
             </RequireAuth>
           }
         />
