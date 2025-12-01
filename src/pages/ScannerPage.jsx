@@ -121,13 +121,27 @@ export default function ScannerPage() {
           <div className="container">
             <h1 className="brand">Scanner QR</h1>
             <p className="subtitle">Escanea las entradas</p>
-            <div style={{ marginTop: 12 }}>
+            <div
+              style={{
+                marginTop: 12,
+                display: "flex",
+                gap: 8,
+                justifyContent: "center",
+              }}
+            >
               <button
                 className="pill-btn"
                 onClick={() => navigate("/stats")}
                 title="Ver estadísticas"
               >
                 Ver estadísticas
+              </button>
+              <button
+                className="pill-btn"
+                onClick={() => navigate("/access")}
+                title="Acceso"
+              >
+                Acceso
               </button>
             </div>
             <button

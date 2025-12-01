@@ -380,6 +380,41 @@ body{
   min-width: 0;
   height: 44px;
 }
+.toggle-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--primary-600), var(--primary));
+  color: #fff;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.toggle-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* Container for per-ticket actions (badge + toggle button) */
+.ticket-actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+
+/* Desktop: make toggle buttons long and fixed width, positioned to the right */
+@media (min-width: 641px) {
+  .ticket-actions .toggle-btn {
+    width: 260px; /* super alargado */
+    min-width: 260px;
+    height: 44px;
+    box-sizing: border-box;
+  }
+}
+
+/* Mobile: stack badge and button and make button full width */
+@media (max-width: 640px) {
+  /* Mobile: keep badge left and button to the right with fixed width */
+  .ticket-actions { flex-direction: row; align-items: center; justify-content: space-between; }
+  .ticket-actions .toggle-btn { width: 220px; min-width: 160px; height: 40px; }
+  .ticket-actions .badge { margin-bottom: 0; }
+}
 .payments-count { color: var(--muted); min-width: 120px; text-align: right; }
 @media (max-width: 640px) {
   .payments-controls { flex-direction: column; align-items: stretch; }
@@ -1038,6 +1073,7 @@ input.filled:-moz-focusring { outline: none; }
   font-size: 13px;
   font-weight: 500;
   font-family: 'Poppins', sans-serif;
+  margin-top: 1rem;
 }
 
 .badge-success {
