@@ -18,7 +18,7 @@ export default function App() {
     let mounted = true;
     let failCount = 0;
     const FAILURE_THRESHOLD = 2;
-    const POLL_INTERVAL_MS = 5000;
+    const POLL_INTERVAL_MS = 30000;
     const HEALTH_URL = api("health");
 
     const checkHealth = async () => {
