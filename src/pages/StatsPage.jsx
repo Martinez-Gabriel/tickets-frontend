@@ -111,8 +111,8 @@ export default function StatsPage() {
       <footer className="footer">
         <div className="container">
           <small>
-            © {new Date().getFullYear()} MartWare Technologies - Todos los
-            derechos reservados.
+            © {new Date().getFullYear()} FixMart - Todos los derechos
+            reservados.
           </small>
         </div>
       </footer>
