@@ -26,7 +26,7 @@ export default function ScannerPage() {
         qrbox: { width: 250, height: 250 },
         aspectRatio: 1.0,
       },
-      false
+      false,
     );
 
     scanner.render(onScanSuccess, onScanError);
@@ -51,7 +51,7 @@ export default function ScannerPage() {
       showToast(
         "success",
         "✓ Ticket encontrado",
-        `${result.ticket.firstName} ${result.ticket.lastName}`
+        `${result.ticket.firstName} ${result.ticket.lastName}`,
       );
     } else {
       showToast("error", "✕ Ticket no válido", "No se encontró el ticket");
@@ -88,7 +88,7 @@ export default function ScannerPage() {
     if (result.success) {
       // Usar el ticket actualizado del backend si viene, sino invertir localmente
       setTicket((prev) =>
-        result.ticket ? result.ticket : { ...prev, isInside: !prev.isInside }
+        result.ticket ? result.ticket : { ...prev, isInside: !prev.isInside },
       );
       const nowInside = result.ticket
         ? result.ticket.isInside
@@ -96,7 +96,7 @@ export default function ScannerPage() {
       showToast(
         "success",
         nowInside ? "→ Ingreso registrado" : "← Salida registrada",
-        "Estado actualizado"
+        "Estado actualizado",
       );
     } else {
       showToast("error", "Error", result.message || "No se pudo actualizar");
@@ -254,8 +254,8 @@ export default function ScannerPage() {
                   {loading
                     ? "Procesando..."
                     : ticket.isInside
-                    ? "← Registrar Salida"
-                    : "→ Registrar Ingreso"}
+                      ? "← Registrar Salida"
+                      : "→ Registrar Ingreso"}
                 </button>
               </div>
             )}
@@ -265,8 +265,8 @@ export default function ScannerPage() {
         <footer className="footer">
           <div className="container">
             <small>
-              © {new Date().getFullYear()} MartWare Technologies - Todos los
-              derechos reservados.
+              © {new Date().getFullYear()} FixMart - Todos los derechos
+              reservados.
             </small>
           </div>
         </footer>

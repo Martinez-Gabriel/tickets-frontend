@@ -35,5 +35,3 @@ npm run preview
 ## Personalización
 
 - Reemplazá las imágenes en `public/images/`.
-- Editá la lista en `src/data/students.js`.
-- Ajustá colores en `src/styles.css`.
