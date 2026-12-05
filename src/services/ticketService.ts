@@ -1,6 +1,21 @@
 import { TicketModel } from "../models/ticketModel";
 import { api, config } from "../config/env";
+import { getAuth, logout } from "./authService";
 const TIMEOUT_MS = config.timeout;
+
+// Header de login para los pedidos del panel y de la puerta
+function authHeaders(): Record<string, string> {
+  const token = getAuth()?.token;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+// Si el login venció (o no es válido), cerrar la sesión local y volver al login
+function handleUnauthorized(res: Response) {
+  if (res.status === 401) {
+    logout();
+    window.location.assign("/login");
+  }
+}
 
 export type CreateMultipleTicketsDTO = {
   studentId: string;
@@ -65,11 +80,15 @@ class TicketApi {
         method: "GET",
         headers: {
           Accept: "application/json",
+          ...authHeaders(),
         },
         signal: controller.signal,
       });
 
-      if (!res.ok) throw new Error(await this.extractError(res));
+      if (!res.ok) {
+        handleUnauthorized(res);
+        throw new Error(await this.extractError(res));
+      }
 
       const data = await res.json();
       // Puede venir envuelto en formas como { data: {...} } o { ticket: {...} }
@@ -86,11 +105,14 @@ class TicketApi {
     try {
       const res = await fetch(api("tickets"), {
         method: "GET",
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", ...authHeaders() },
         signal: controller.signal,
       });
 
-      if (!res.ok) throw new Error(await this.extractError(res));
+      if (!res.ok) {
+        handleUnauthorized(res);
+        throw new Error(await this.extractError(res));
+      }
 
       const data = await res.json();
       const unwrapped = data?.data ?? data;
@@ -108,11 +130,14 @@ class TicketApi {
     try {
       const res = await fetch(api("tickets/paid"), {
         method: "GET",
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", ...authHeaders() },
         signal: controller.signal,
       });
 
-      if (!res.ok) throw new Error(await this.extractError(res));
+      if (!res.ok) {
+        handleUnauthorized(res);
+        throw new Error(await this.extractError(res));
+      }
 
       const data = await res.json();
       const unwrapped = data?.data ?? data;
@@ -133,11 +158,15 @@ class TicketApi {
         method: "PATCH",
         headers: {
           Accept: "application/json",
+          ...authHeaders(),
         },
         signal: controller.signal,
       });
 
-      if (!res.ok) throw new Error(await this.extractError(res));
+      if (!res.ok) {
+        handleUnauthorized(res);
+        throw new Error(await this.extractError(res));
+      }
 
       const json = await res.json();
       // Backend responde { status, message, data } o { data: { ticket: {...} } }

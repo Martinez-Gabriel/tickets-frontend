@@ -3,14 +3,17 @@ import Carousel from "../components/Carousel.jsx";
 import ReservationForm from "../components/ReservationForm.jsx";
 
 const images = [
-  { src: "/images/img-00.jpg", alt: "Ballet - Presentacion 0" },
-  { src: "/images/img-01.jpg", alt: "Ballet - Presentacion 1" },
-  { src: "/images/img-02.jpg", alt: "Ballet - Presentacion 2" },
-  { src: "/images/img-03.jpg", alt: "Ballet - Presentacion 3" },
-  { src: "/images/img-04.jpg", alt: "Ballet - Presentacion 4" },
-  { src: "/images/img-05.jpg", alt: "Ballet - Presentacion 5" },
-  { src: "/images/img-07.jpg", alt: "Ballet - Presentacion 7" },
-  { src: "/images/img-09.jpg", alt: "Ballet - Presentacion 9" },
+  { src: "/images/carousel-01.jpg", alt: "C.A.J.U Danzas - foto 1" },
+  { src: "/images/carousel-02.jpg", alt: "C.A.J.U Danzas - foto 2" },
+  { src: "/images/carousel-03.jpg", alt: "C.A.J.U Danzas - foto 3" },
+  { src: "/images/carousel-04.jpg", alt: "C.A.J.U Danzas - foto 4" },
+  { src: "/images/carousel-05.jpg", alt: "C.A.J.U Danzas - foto 5" },
+  { src: "/images/carousel-06.jpg", alt: "C.A.J.U Danzas - foto 6" },
+  { src: "/images/carousel-07.jpg", alt: "C.A.J.U Danzas - foto 7" },
+  { src: "/images/carousel-08.jpg", alt: "C.A.J.U Danzas - foto 8" },
+  { src: "/images/carousel-09.jpg", alt: "C.A.J.U Danzas - foto 9" },
+  { src: "/images/carousel-10.jpg", alt: "C.A.J.U Danzas - foto 10" },
+  { src: "/images/carousel-11.jpg", alt: "C.A.J.U Danzas - foto 11" },
 ];
 
 export default function HomePage() {
@@ -43,8 +46,8 @@ export default function HomePage() {
       <footer className="footer">
         <div className="container">
           <small>
-            © {new Date().getFullYear()} MartWare Technologies - Todos los
-            derechos reservados.
+            © {new Date().getFullYear()} FixMart - Todos los derechos
+            reservados.
           </small>
         </div>
       </footer>
